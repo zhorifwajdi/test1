@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempahan Dapur Siswa Madani - Kompleks Islam Tuanku Muhriz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        coklat: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#bfa094',
+                            600: '#a18072',
+                            700: '#846358',
+                            800: '#5c4033',
+                            900: '#3e2723',
+                            950: '#271714',
+                        },
+                        emas: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-coklat-50 text-coklat-950 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden w-full">
+
+    <!-- Header / Banner Utama -->
+    <header class="bg-gradient-to-r from-coklat-900 via-coklat-800 to-coklat-900 text-white shadow-lg border-b-4 border-emas-500 w-full">
+        <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left w-full lg:w-auto">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-coklat-700/60 border border-coklat-400/30 flex items-center justify-center shadow-inner shrink-0">
+                        <i class="fa-solid fa-utensils text-xl sm:text-3xl text-emas-400"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-emas-500/20 border border-emas-400/40 text-emas-400 text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-1">
+                            Kompleks Islam Tuanku Muhriz
+                        </span>
+                        <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white break-words">
+                            Dapur Siswa Madani
+                        </h1>
+                        <p class="text-coklat-200 text-xs sm:text-sm mt-0.5">
+                            Sistem Semakan Kekosongan & Tempahan Penggunaan Dapur Pelajar
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Petunjuk Pantas Status & Tetapan Google Sheets -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 bg-coklat-950/50 px-3 sm:px-4 py-2 rounded-xl border border-coklat-700/50 text-[11px] sm:text-xs w-full sm:w-auto">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shrink-0"></span>
+                        <span class="text-coklat-100">Tersedia</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shrink-0"></span>
+                        <span class="text-coklat-100">Separuh Penuh</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block shrink-0"></span>
+                        <span class="text-coklat-100">Penuh</span>
+                    </div>
+                    <span class="hidden sm:inline text-coklat-700">|</span>
+                    <button type="button" id="openSheetConfigBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-coklat-800 hover:bg-coklat-700 text-emas-400 border border-coklat-600/60 font-semibold transition touch-manipulation">
+                        <i class="fa-solid fa-table"></i>
+                        <span id="sheetStatusText">Pautan Google Sheets</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
+            
+            <!-- SEKSYEN KIRI: Kalendar Semakan Kekosongan -->
+            <section class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl shadow-md border border-coklat-200 overflow-hidden w-full">
+                <div class="bg-coklat-100/70 px-4 sm:px-6 py-4 sm:py-5 border-b border-coklat-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-base sm:text-lg font-bold text-coklat-900 flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-check text-coklat-700"></i>
+                            Kalendar Kekosongan Dapur
+                        </h2>
+                        <p class="text-xs text-coklat-700 mt-0.5">Pilih tarikh untuk melihat dan memilih slot masa penggunaan.</p>
+                    </div>
+                    
+                    <!-- Kawalan Bulan -->
+                    <div class="flex items-center justify-between sm:justify-center gap-2 bg-white px-2 py-1 rounded-xl border border-coklat-200 shadow-sm w-full sm:w-auto">
+                        <button type="button" id="prevMonthBtn" class="p-2 rounded-lg text-coklat-700 hover:bg-coklat-100 hover:text-coklat-900 transition touch-manipulation" aria-label="Bulan Sebelumnya">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <span id="currentMonthLabel" class="font-display font-bold text-xs sm:text-sm text-coklat-900 min-w-[115px] sm:min-w-[130px] text-center">
+                            Disember 2026
+                        </span>
+                        <button type="button" id="nextMonthBtn" class="p-2 rounded-lg text-coklat-700 hover:bg-coklat-100 hover:text-coklat-900 transition touch-manipulation" aria-label="Bulan Seterusnya">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 sm:p-6">
+                    <!-- Hari dalam Minggu -->
+                    <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center mb-1.5 sm:mb-2">
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Aha</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Isn</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Sel</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Rab</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Kha</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Jum</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-coklat-600 py-1">Sab</div>
+                    </div>
+
+                    <!-- Grid Tarikh Kalendar -->
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+
+                    <!-- Paparan Slot Masa untuk Tarikh Dipilih -->
+                    <div class="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-coklat-200">
+                        <div class="mb-4 p-3 rounded-xl bg-coklat-100/80 border border-coklat-300/70 flex items-start gap-2.5 text-xs text-coklat-900">
+                            <i class="fa-solid fa-clock text-coklat-700 mt-0.5 text-sm shrink-0"></i>
+                            <div>
+                                <span class="font-bold">Waktu Operasi Dapur: 10:00 Pagi – 10:00 Malam</span>
+                                <p class="text-coklat-700 mt-0.5 leading-relaxed">Penggunaan dapur hanya dibenarkan mengikut pilihan slot masa di bawah. Setiap slot terhad kepada <strong>2 tempahan sahaja</strong> (maksimum <strong>4 orang</strong> bagi setiap tempahan).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-display font-bold text-xs sm:text-sm text-coklat-900">
+                                Slot Masa pada <span id="selectedDateDisplay" class="text-emas-600 underline decoration-coklat-300 underline-offset-4">-</span>
+                            </h3>
+                            <span id="availableCountBadge" class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-coklat-100 text-coklat-800 shrink-0">
+                                0/12 Kuota Kosong
+                            </span>
+                        </div>
+                        
+                        <div id="timeSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKSYEN KANAN: Borang Tempahan Pelajar -->
+            <section class="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl shadow-md border border-coklat-200 overflow-hidden w-full">
+                <div class="bg-coklat-800 px-4 sm:px-6 py-4 sm:py-5 text-white">
+                    <h2 class="font-display text-base sm:text-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-file-signature text-emas-400"></i>
+                        Borang Tempahan Siswa
+                    </h2>
+                    <p class="text-xs text-coklat-200 mt-0.5">Lengkapkan maklumat diri dan pilih slot masa dari kalendar.</p>
+                </div>
+
+                <form id="bookingForm" class="p-4 sm:p-6 space-y-4 sm:space-y-5" novalidate>
+                    <!-- Ringkasan Tarikh & Slot Dipilih -->
+                    <div class="p-3 sm:p-3.5 rounded-2xl bg-coklat-50 border border-coklat-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-coklat-600">Tarikh & Slot Dipilih</p>
+                            <p id="formSummarySlot" class="text-xs sm:text-sm font-bold text-coklat-900 mt-0.5 break-words">Sila pilih slot masa</p>
+                        </div>
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-coklat-200/70 flex items-center justify-center text-coklat-800 shrink-0">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                    </div>
+
+                    <!-- Nama Penuh -->
+                    <div>
+                        <label for="fullName" class="block text-xs sm:text-sm font-semibold text-coklat-900 mb-1.5">
+                            Nama Penuh <span class="text-rose-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-coklat-500 pointer-events-none">
+                                <i class="fa-regular fa-user"></i>
+                            </span>
+                            <input type="text" id="fullName" name="fullName" required
+                                placeholder="Contoh: Ahmad bin Abdullah"
+                                class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-coklat-300 bg-coklat-50/40 text-coklat-950 placeholder-coklat-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-coklat-700 focus:border-coklat-700 transition">
+                        </div>
+                    </div>
+
+                    <!-- Nombor Matrik -->
+                    <div>
+                        <label for="matricNo" class="block text-xs sm:text-sm font-semibold text-coklat-900 mb-1.5">
+                            Nombor Matrik <span class="text-rose-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-coklat-500 pointer-events-none">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input type="text" id="matricNo" name="matricNo" required
+                                placeholder="Contoh: 1230456"
+                                class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-coklat-300 bg-coklat-50/40 text-coklat-950 placeholder-coklat-400 text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-coklat-700 focus:border-coklat-700 transition">
+                        </div>
+                    </div>
+
+                    <!-- Fakulti -->
+                    <div>
+                        <label for="faculty" class="block text-xs sm:text-sm font-semibold text-coklat-900 mb-1.5">
+                            Fakulti <span class="text-rose-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-coklat-500 pointer-events-none">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </span>
+                            <select id="faculty" name="faculty" required
+                                class="w-full pl-10 pr-9 py-2.5 sm:py-3 rounded-xl border border-coklat-300 bg-coklat-50/40 text-coklat-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-coklat-700 focus:border-coklat-700 transition appearance-none">
+                                <option value="" disabled selected>-- Sila Pilih Fakulti --</option>
+                                <option value="FPQS - Fakulti Pengajian Quran dan Sunnah">FPQS - Fakulti Pengajian Quran dan Sunnah</option>
+                                <option value="FSU - Fakulti Syariah dan Undang-Undang">FSU - Fakulti Syariah dan Undang-Undang</option>
+                                <option value="FKP - Fakulti Kepimpinan dan Pengurusan">FKP - Fakulti Kepimpinan dan Pengurusan</option>
+                                <option value="FEM - Fakulti Ekonomi dan Muamalat">FEM - Fakulti Ekonomi dan Muamalat</option>
+                                <option value="FST - Fakulti Sains dan Teknologi">FST - Fakulti Sains dan Teknologi</option>
+                                <option value="FKAB - Fakulti Kejuruteraan dan Alam Bina">FKAB - Fakulti Kejuruteraan dan Alam Bina</option>
+                                <option value="FPBU - Fakulti Pengajian Bahasa Utama">FPBU - Fakulti Pengajian Bahasa Utama</option>
+                                <option value="FPSK - Fakulti Perubatan dan Sains Kesihatan">FPSK - Fakulti Perubatan dan Sains Kesihatan</option>
+                                <option value="FPG - Fakulti Pergigian">FPG - Fakulti Pergigian</option>
+                                <option value="Tamhidi - Pusat Tamhidi">Tamhidi - Pusat Tamhidi</option>
+                            </select>
+                            <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-coklat-500 pointer-events-none">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Bilangan Pengguna -->
+                    <div>
+                        <label for="paxCount" class="block text-xs sm:text-sm font-semibold text-coklat-900 mb-1.5">
+                            Bilangan Pengguna <span class="text-rose-600">*</span> <span class="text-xs font-normal text-coklat-600">(Maksimum 4 orang/tempahan)</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-coklat-500 pointer-events-none">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                            <select id="paxCount" name="paxCount" required
+                                class="w-full pl-10 pr-9 py-2.5 sm:py-3 rounded-xl border border-coklat-300 bg-coklat-50/40 text-coklat-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-coklat-700 focus:border-coklat-700 transition appearance-none">
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4" selected>4 Orang (Maksimum)</option>
+                            </select>
+                            <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-coklat-500 pointer-events-none">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Peraturan Ringkas -->
+                    <div class="p-3 sm:p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-coklat-800 space-y-1">
+                        <p class="font-bold text-coklat-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-emas-600 shrink-0"></i> Peraturan Ringkas Dapur:
+                        </p>
+                        <ul class="list-disc list-inside text-coklat-700 space-y-0.5 pl-1 leading-relaxed">
+                            <li>Had maksimum <strong>2 tempahan per slot</strong> (maksimum <strong>4 orang</strong> per tempahan).</li>
+                            <li>Pastikan peralatan dibasuh & dapur bersih selepas guna.</li>
+                            <li>Tutup semua suis peralatan elektrik sebelum keluar.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Butang Hantar -->
+                    <button type="submit" id="submitBookingBtn"
+                        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coklat-800 to-coklat-900 hover:from-coklat-900 hover:to-coklat-950 text-white font-display font-bold text-sm shadow-md hover:shadow-lg transform active:scale-[0.99] transition flex items-center justify-center gap-2 touch-manipulation">
+                        <i class="fa-solid fa-paper-plane text-emas-400"></i>
+                        <span id="submitBtnLabel">Sahkan Tempahan Dapur</span>
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Senarai Tempahan Semasa -->
+        <section class="mt-6 sm:mt-10 bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-coklat-200 overflow-hidden w-full">
+            <div class="bg-coklat-100/60 px-4 sm:px-6 py-4 border-b border-coklat-200 flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-sm sm:text-base text-coklat-900 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-coklat-700"></i>
+                    Rekod Tempahan Terkini
+                </h3>
+                <span id="totalBookingsCount" class="text-[11px] sm:text-xs font-semibold bg-coklat-800 text-white px-2.5 sm:px-3 py-1 rounded-full shrink-0">
+                    0 Tempahan
+                </span>
+            </div>
+
+            <div id="bookingsMobileList" class="md:hidden divide-y divide-coklat-100"></div>
+
+            <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-coklat-50 text-coklat-700 text-xs uppercase tracking-wider border-b border-coklat-200">
+                            <th class="py-3 px-6 font-bold">Tarikh & Slot</th>
+                            <th class="py-3 px-6 font-bold">Nama Penuh</th>
+                            <th class="py-3 px-6 font-bold">No. Matrik</th>
+                            <th class="py-3 px-6 font-bold">Fakulti</th>
+                            <th class="py-3 px-6 font-bold text-center">Bil. Orang</th>
+                            <th class="py-3 px-6 font-bold text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody" class="divide-y divide-coklat-100 text-sm"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-coklat-900 text-coklat-300 py-5 sm:py-6 mt-8 sm:mt-12 border-t border-coklat-800 w-full">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-center sm:text-left">
+            <p>&copy; 2026 Dapur Siswa Madani • Kompleks Islam Tuanku Muhriz. Hak Cipta Terpelihara.</p>
+            <p class="text-coklat-400">Kebersihan Dapur Tanggungjawab Bersama</p>
+        </div>
+    </footer>
+
+    <!-- Modal Pengesahan / Amaran -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-coklat-950/70 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-coklat-200 transform scale-95 opacity-0 transition-all duration-200" id="modalContent">
+            <div id="modalIconContainer" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-emerald-100 text-emerald-600">
+                <i id="modalIcon" class="fa-solid fa-circle-check text-2xl sm:text-3xl"></i>
+            </div>
+            <h3 id="modalTitle" class="font-display text-lg sm:text-xl font-extrabold text-center text-coklat-900">Tempahan Berjaya!</h3>
+            <p id="modalMessage" class="text-xs sm:text-sm text-coklat-700 text-center mt-2 leading-relaxed"></p>
+            <div id="modalReceiptBox" class="hidden mt-4 p-3.5 sm:p-4 rounded-2xl bg-coklat-50 border border-coklat-200 text-xs space-y-1.5 text-coklat-800"></div>
+            <button type="button" id="closeModalBtn"
+                class="mt-5 sm:mt-6 w-full py-3 rounded-xl bg-coklat-800 hover:bg-coklat-900 text-white font-display font-bold text-sm transition shadow touch-manipulation">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Konfigurasi Google Sheets -->
+    <div id="sheetConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-coklat-950/75 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-coklat-200 my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-coklat-200">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-file-excel text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-coklat-900">Pautan Google Sheets</h3>
+                        <p class="text-xs text-coklat-600">Simpan dan semak tempahan pelajar terus dari Google Sheets</p>
+                    </div>
+                </div>
+                <button type="button" id="closeSheetConfigBtn" class="p-2 rounded-xl text-coklat-500 hover:bg-coklat-100 hover:text-coklat-900 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-4 text-xs sm:text-sm text-coklat-800">
+                <!-- Input URL Web App -->
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-coklat-50 border border-coklat-200 space-y-2.5">
+                    <label for="appsScriptUrlInput" class="block font-bold text-coklat-900">
+                        URL Web App Google Apps Script:
+                    </label>
+                    <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-coklat-300 bg-white text-coklat-950 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-coklat-700">
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" id="saveSheetUrlBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition touch-manipulation">
+                            <i class="fa-solid fa-link mr-1"></i> Simpan &amp; Sambung
+                        </button>
+                        <button type="button" id="copyFullBoundHtmlBtn" class="px-4 py-2 rounded-xl bg-coklat-800 hover:bg-coklat-900 text-emas-400 font-bold text-xs shadow-sm transition touch-manipulation">
+                            <i class="fa-solid fa-code mr-1"></i> <span id="copyFullHtmlText">Salin Kod Lengkap (Siap Pautan)</span>
+                        </button>
+                        <button type="button" id="disconnectSheetBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold text-xs transition touch-manipulation">
+                            Putuskan Pautan
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-coklat-600 leading-relaxed pt-1">
+                        <strong>Nota Penting:</strong> Pautan yang disimpan akan kekal sehingga ditukar oleh pentadbir. Untuk pastikan pautan juga tertanam kekal bagi <em>semua pelajar</em> pada pelayar berbeza, tekan <strong>Salin Kod Lengkap (Siap Pautan)</strong> selepas masukkan URL dan gantikan kod benam (<em>Embed code</em>) di laman anda.
+                    </p>
+                </div>
+
+                <!-- Langkah Pemasangan -->
+                <div class="space-y-2">
+                    <h4 class="font-display font-bold text-coklat-900">Cara Pautkan dengan Google Sheets (3 Langkah Mudah):</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs text-coklat-700 leading-relaxed">
+                        <li>Buka <strong>Google Sheets</strong> baharu, klik menu <strong>Extensions &gt; Apps Script</strong>.</li>
+                        <li>Padam kod asal, tampal kod skrip `Code.gs` di bawah, dan klik ikon <strong>Save</strong>.</li>
+                        <li>Klik <strong>Deploy &gt; New deployment &gt; Web app</strong>. Setkan <em>Execute as:</em> <strong>Me</strong> dan <em>Who has access:</em> <strong>Anyone</strong>, kemudian salin <strong>Web app URL</strong> ke ruangan di atas.</li>
+                    </ol>
+                </div>
+
+                <!-- Kotak Kod Apps Script -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-coklat-900">Kod Google Apps Script (`Code.gs`):</span>
+                        <button type="button" id="copyScriptBtn" class="px-2.5 py-1 rounded-lg bg-coklat-800 hover:bg-coklat-900 text-white text-[11px] font-semibold transition flex items-center gap-1 touch-manipulation">
+                            <i class="fa-regular fa-copy"></i> <span id="copyBtnText">Salin Kod</span>
+                        </button>
+                    </div>
+                    <pre id="appsScriptCodeBlock" class="p-3 rounded-xl bg-coklat-950 text-coklat-100 text-[11px] font-mono overflow-x-auto leading-relaxed select-all">var SHEET_NAME = 'TempahanDapur';
+var MAX_BOOKINGS_PER_SLOT = 2;
+var MAX_PAX_PER_BOOKING = 4;
+
+function doGet(e) {
+  try {
+    var params = (e &amp;&amp; e.parameter) ? e.parameter : {};
+    if (params.action === 'book') {
+      return outputResponse(processSaveBooking(params), params.callback);
+    }
+    var sheet = getOrCreateSheet();
+    var lastRow = sheet.getLastRow();
+    var data = [];
+    if (lastRow &gt; 1) {
+      var rows = sheet.getRange(2, 1, lastRow - 1, 8).getValues();
+      for (var i = 0; i &lt; rows.length; i++) {
+        var dateStr = formatDateVal(rows[i][1]);
+        var slotIdStr = String(rows[i][2] || '').trim();
+        if (dateStr &amp;&amp; slotIdStr) {
+          data.push({
+            timestamp: formatTimestampVal(rows[i][0]),
+            date: dateStr,
+            slotId: slotIdStr,
+            slotLabel: String(rows[i][3] || '').trim(),
+            fullName: String(rows[i][4] || '').trim(),
+            matricNo: String(rows[i][5] || '').trim().toUpperCase(),
+            faculty: String(rows[i][6] || '').trim(),
+            pax: Math.min(MAX_PAX_PER_BOOKING, Math.max(1, Number(rows[i][7]) || 1))
+          });
+        }
+      }
+    }
+    return outputResponse({ status: 'success', bookings: data }, params.callback);
+  } catch (err) {
+    return outputResponse({ status: 'error', message: err.message }, (e &amp;&amp; e.parameter) ? e.parameter.callback : '');
+  }
+}
+
+function doPost(e) {
+  try {
+    var params = (e &amp;&amp; e.parameter) ? e.parameter : {};
+    var rawBody = (e &amp;&amp; e.postData &amp;&amp; typeof e.postData.contents === 'string') ? e.postData.contents.trim() : '';
+    var payload = rawBody ? JSON.parse(rawBody) : params;
+    return outputResponse(processSaveBooking(payload), params.callback);
+  } catch (err) {
+    return outputResponse({ status: 'error', message: err.message }, '');
+  }
+}
+
+function processSaveBooking(payload) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    return { status: 'busy', message: 'Sistem sibuk. Sila cuba sebentar lagi.' };
+  }
+  try {
+    var dateVal = formatDateVal(payload.date);
+    var slotIdVal = String(payload.slotId || '').trim();
+    var slotLabelVal = String(payload.slotLabel || '').trim();
+    var fullNameVal = String(payload.fullName || '').trim();
+    var matricNoVal = String(payload.matricNo || '').trim().toUpperCase();
+    var facultyVal = String(payload.faculty || '').trim();
+    var paxVal = Math.floor(Number(payload.pax) || 1);
+
+    if (!dateVal || !slotIdVal || !fullNameVal || !matricNoVal || !facultyVal) {
+      return { status: 'invalid', message: 'Maklumat tempahan tidak lengkap.' };
+    }
+
+    var sheet = getOrCreateSheet();
+    var lastRow = sheet.getLastRow();
+    var count = 0;
+    if (lastRow &gt; 1) {
+      var rows = sheet.getRange(2, 1, lastRow - 1, 8).getValues();
+      for (var i = 0; i &lt; rows.length; i++) {
+        if (formatDateVal(rows[i][1]) === dateVal &amp;&amp; String(rows[i][2] || '').trim() === slotIdVal) {
+          count++;
+        }
+      }
+    }
+    if (count &gt;= MAX_BOOKINGS_PER_SLOT) {
+      return { status: 'full', message: 'Kuota slot telah penuh.' };
+    }
+
+    sheet.appendRow([new Date(), "'" + dateVal, slotIdVal, slotLabelVal, fullNameVal, matricNoVal, facultyVal, paxVal]);
+    SpreadsheetApp.flush();
+    return { status: 'success' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getOrCreateSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
+  if (!String(sheet.getRange('A1').getValue() || '').trim()) {
+    sheet.appendRow(['Masa Direkod', 'Tarikh', 'ID Slot', 'Slot Masa', 'Nama Penuh', 'No. Matrik', 'Fakulti', 'Bil. Orang']);
+    sheet.getRange('A1:H1').setFontWeight('bold').setBackground('#5c4033').setFontColor('#ffffff');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function formatDateVal(val) {
+  if (val instanceof Date &amp;&amp; !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  }
+  return String(val || '').replace(/^'/, '').trim();
+}
+
+function formatTimestampVal(val) {
+  if (val instanceof Date &amp;&amp; !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
+  }
+  return String(val || '');
+}
+
+function outputResponse(obj, callback) {
+  var json = JSON.stringify(obj);
+  if (callback &amp;&amp; /^[a-zA-Z0-9_$.]+$/.test(callback)) {
+    return ContentService.createTextOutput(callback + '(' + json + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logik Aplikasi -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const MAX_BOOKINGS_PER_SLOT = 2;
+            const MAX_PAX_PER_BOOKING = 4;
+
+            const TIME_SLOTS = [
+                { id: 'slot_1', label: '10.00 am - 11.30 am', session: 'Sesi 1' },
+                { id: 'slot_2', label: '11.30 am - 1.00 pm', session: 'Sesi 2' },
+                { id: 'slot_3', label: '1.30 pm - 3.00 pm', session: 'Sesi 3' },
+                { id: 'slot_4', label: '3.00 pm - 4.30 pm', session: 'Sesi 4' },
+                { id: 'slot_5', label: '5.00 pm - 6.30 pm', session: 'Sesi 5' },
+                { id: 'slot_6', label: '8.30 pm - 10.00 pm', session: 'Sesi 6' }
+            ];
+
+            const MALAY_MONTHS = [
+                'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+                'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+            ];
+
+            const today = new Date(2026, 11, 2);
+            let currentYear = today.getFullYear();
+            let currentMonth = today.getMonth();
+            let selectedDateStr = formatDateKey(today);
+            let selectedSlotId = null;
+
+            const DEFAULT_GOOGLE_SCRIPT_URL = '';
+            const STORAGE_URL_KEY = 'dapur_madani_gsheet_url';
+            const STORAGE_BOOKINGS_KEY = 'dapur_madani_bookings_cache';
+            const memoryStore = {};
+
+            // Storan IndexedDB sebagai sandaran kekal merentasi refresh iframe
+            function idbGet(key) {
+                return new Promise((resolve) => {
+                    try {
+                        if (!window.indexedDB) return resolve('');
+                        const req = indexedDB.open('DapurSiswaMadaniDB', 1);
+                        req.onupgradeneeded = () => {
+                            if (!req.result.objectStoreNames.contains('kv')) {
+                                req.result.createObjectStore('kv');
+                            }
+                        };
+                        req.onsuccess = () => {
+                            try {
+                                const tx = req.result.transaction('kv', 'readonly');
+                                const getReq = tx.objectStore('kv').get(key);
+                                getReq.onsuccess = () => resolve(getReq.result || '');
+                                getReq.onerror = () => resolve('');
+                            } catch (e) { resolve(''); }
+                        };
+                        req.onerror = () => resolve('');
+                    } catch (e) { resolve(''); }
+                });
+            }
+
+            function idbSet(key, value) {
+                return new Promise((resolve) => {
+                    try {
+                        if (!window.indexedDB) return resolve();
+                        const req = indexedDB.open('DapurSiswaMadaniDB', 1);
+                        req.onupgradeneeded = () => {
+                            if (!req.result.objectStoreNames.contains('kv')) {
+                                req.result.createObjectStore('kv');
+                            }
+                        };
+                        req.onsuccess = () => {
+                            try {
+                                const tx = req.result.transaction('kv', 'readwrite');
+                                const store = tx.objectStore('kv');
+                                if (value) store.put(value, key);
+                                else store.delete(key);
+                                tx.oncomplete = () => resolve();
+                                tx.onerror = () => resolve();
+                            } catch (e) { resolve(); }
+                        };
+                        req.onerror = () => resolve();
+                    } catch (e) { resolve(); }
+                });
+            }
+
+            function readPersistentValue(key) {
+                try { const v = localStorage.getItem(key); if (v) return v; } catch (e) {}
+                try { const v = sessionStorage.getItem(key); if (v) return v; } catch (e) {}
+                try {
+                    const match = document.cookie.match(new RegExp('(?:^|; )' + encodeURIComponent(key) + '=([^;]*)'));
+                    if (match && match[1]) return decodeURIComponent(match[1]);
+                } catch (e) {}
+                try {
+                    const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : '');
+                    const hashVal = hashParams.get(key);
+                    if (hashVal) return decodeURIComponent(hashVal);
+                } catch (e) {}
+                try {
+                    if (window.name && window.name.startsWith('DAPUR_STATE:')) {
+                        const parsed = JSON.parse(window.name.slice('DAPUR_STATE:'.length));
+                        if (parsed && parsed[key]) return parsed[key];
+                    }
+                } catch (e) {}
+                return memoryStore[key] || '';
+            }
+
+            async function readPersistentValueAsync(key) {
+                const syncVal = readPersistentValue(key);
+                if (syncVal) return syncVal;
+                const dbVal = await idbGet(key);
+                if (dbVal) {
+                    writePersistentValue(key, dbVal, false);
+                    return dbVal;
+                }
+                return '';
+            }
+
+            function writePersistentValue(key, value, syncIdb = true) {
+                if (value) memoryStore[key] = value;
+                else delete memoryStore[key];
+
+                if (syncIdb) {
+                    idbSet(key, value);
+                }
+
+                try {
+                    if (value) localStorage.setItem(key, value);
+                    else localStorage.removeItem(key);
+                } catch (e) {}
+                try {
+                    if (value) sessionStorage.setItem(key, value);
+                    else sessionStorage.removeItem(key);
+                } catch (e) {}
+                try {
+                    if (value) {
+                        document.cookie = encodeURIComponent(key) + '=' + encodeURIComponent(value) + '; path=/; max-age=31536000; SameSite=None; Secure';
+                    } else {
+                        document.cookie = encodeURIComponent(key) + '=; path=/; max-age=0; SameSite=None; Secure';
+                    }
+                } catch (e) {}
+                try {
+                    const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : '');
+                    if (value) hashParams.set(key, encodeURIComponent(value));
+                    else hashParams.delete(key);
+                    const nextHash = hashParams.toString();
+                    window.location.hash = nextHash ? '#' + nextHash : '';
+                } catch (e) {}
+                try {
+                    let state = {};
+                    if (window.name && window.name.startsWith('DAPUR_STATE:')) {
+                        state = JSON.parse(window.name.slice('DAPUR_STATE:'.length)) || {};
+                    }
+                    if (value) state[key] = value;
+                    else delete state[key];
+                    window.name = 'DAPUR_STATE:' + JSON.stringify(state);
+                } catch (e) {}
+            }
+
+            function loadCachedBookings() {
+                try {
+                    const raw = readPersistentValue(STORAGE_BOOKINGS_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) return parsed;
+                    }
+                } catch (e) {}
+                return [];
+            }
+
+            function saveCachedBookings(list) {
+                try {
+                    writePersistentValue(STORAGE_BOOKINGS_KEY, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            const urlQuerySheet = new URLSearchParams(window.location.search).get('sheetUrl') || '';
+            const savedUrlAsync = await readPersistentValueAsync(STORAGE_URL_KEY);
+            let googleScriptUrl = (DEFAULT_GOOGLE_SCRIPT_URL || urlQuerySheet || savedUrlAsync || '').trim();
+            if (googleScriptUrl) {
+                writePersistentValue(STORAGE_URL_KEY, googleScriptUrl);
+            }
+
+            let isFetchingFromSheet = false;
+            let autoRefreshTimer = null;
+            const AUTO_REFRESH_INTERVAL_MS = 20000;
+
+            let bookings = loadCachedBookings();
+            if (bookings.length === 0) {
+                const savedBookingsAsync = await readPersistentValueAsync(STORAGE_BOOKINGS_KEY);
+                if (savedBookingsAsync) {
+                    try {
+                        const parsed = JSON.parse(savedBookingsAsync);
+                        if (Array.isArray(parsed)) bookings = parsed;
+                    } catch (e) {}
+                }
+            }
+
+            // Elemen DOM
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentMonthLabel = document.getElementById('currentMonthLabel');
+            const prevMonthBtn = document.getElementById('prevMonthBtn');
+            const nextMonthBtn = document.getElementById('nextMonthBtn');
+            const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+            const availableCountBadge = document.getElementById('availableCountBadge');
+            const timeSlotsContainer = document.getElementById('timeSlotsContainer');
+            const formSummarySlot = document.getElementById('formSummarySlot');
+            const bookingForm = document.getElementById('bookingForm');
+            const submitBookingBtn = document.getElementById('submitBookingBtn');
+            const submitBtnLabel = document.getElementById('submitBtnLabel');
+            const bookingsTableBody = document.getElementById('bookingsTableBody');
+            const bookingsMobileList = document.getElementById('bookingsMobileList');
+            const totalBookingsCount = document.getElementById('totalBookingsCount');
+
+            // Elemen Konfigurasi Google Sheets
+            const openSheetConfigBtn = document.getElementById('openSheetConfigBtn');
+            const sheetConfigModal = document.getElementById('sheetConfigModal');
+            const closeSheetConfigBtn = document.getElementById('closeSheetConfigBtn');
+            const appsScriptUrlInput = document.getElementById('appsScriptUrlInput');
+            const saveSheetUrlBtn = document.getElementById('saveSheetUrlBtn');
+            const copyFullBoundHtmlBtn = document.getElementById('copyFullBoundHtmlBtn');
+            const copyFullHtmlText = document.getElementById('copyFullHtmlText');
+            const disconnectSheetBtn = document.getElementById('disconnectSheetBtn');
+            const copyScriptBtn = document.getElementById('copyScriptBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+            const appsScriptCodeBlock = document.getElementById('appsScriptCodeBlock');
+            const sheetStatusText = document.getElementById('sheetStatusText');
+
+            // Elemen Modal
+            const customModal = document.getElementById('customModal');
+            const modalContent = document.getElementById('modalContent');
+            const modalIconContainer = document.getElementById('modalIconContainer');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalReceiptBox = document.getElementById('modalReceiptBox');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function formatDateKey(dateObj) {
+                const y = dateObj.getFullYear();
+                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+                const d = String(dateObj.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            function formatFriendlyDate(dateStr) {
+                const [y, m, d] = dateStr.split('-').map(Number);
+                return `${d} ${MALAY_MONTHS[m - 1]} ${y}`;
+            }
+
+            function getBookingsForDate(dateStr) {
+                return bookings.filter(b => b.date === dateStr);
+            }
+
+            function renderCalendar() {
+                calendarGrid.innerHTML = '';
+                currentMonthLabel.textContent = `${MALAY_MONTHS[currentMonth]} ${currentYear}`;
+
+                const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+                for (let i = 0; i < firstDayOfMonth; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'h-12 sm:h-14 rounded-xl bg-coklat-50/40';
+                    calendarGrid.appendChild(emptyCell);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const cellDate = new Date(currentYear, currentMonth, day);
+                    const dateKey = formatDateKey(cellDate);
+                    const isPast = cellDate < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                    const isSelected = dateKey === selectedDateStr;
+
+                    const dayBookings = getBookingsForDate(dateKey);
+                    const totalBookedCount = dayBookings.length;
+                    const maxDailyBookings = TIME_SLOTS.length * MAX_BOOKINGS_PER_SLOT;
+
+                    let statusDotColor = 'bg-emerald-500';
+                    if (totalBookedCount >= maxDailyBookings) {
+                        statusDotColor = 'bg-rose-500';
+                    } else if (totalBookedCount > 0) {
+                        statusDotColor = 'bg-amber-400';
+                    }
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = isPast;
+
+                    let baseClasses = 'h-11 sm:h-14 rounded-xl border flex flex-col items-center justify-center relative transition-all duration-150 touch-manipulation ';
+                    if (isPast) {
+                        baseClasses += 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed opacity-60';
+                    } else if (isSelected) {
+                        baseClasses += 'bg-coklat-800 border-coklat-900 text-white shadow-md scale-[1.03] font-bold';
+                    } else {
+                        baseClasses += 'bg-white border-coklat-200 text-coklat-900 hover:bg-coklat-100/80 hover:border-coklat-400 cursor-pointer';
+                    }
+
+                    btn.className = baseClasses;
+                    btn.innerHTML = `
+                        <span class="text-xs sm:text-base font-display">${day}</span>
+                        ${!isPast ? `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${statusDotColor} mt-0.5 sm:mt-1"></span>` : ''}
+                    `;
+
+                    if (!isPast) {
+                        btn.addEventListener('click', () => {
+                            selectedDateStr = dateKey;
+                            selectedSlotId = null;
+                            renderCalendar();
+                            renderTimeSlots();
+                            updateFormSummary();
+                        });
+                    }
+
+                    calendarGrid.appendChild(btn);
+                }
+            }
+
+            function renderTimeSlots() {
+                selectedDateDisplay.textContent = formatFriendlyDate(selectedDateStr);
+                const dayBookings = getBookingsForDate(selectedDateStr);
+                
+                const totalMaxQuotas = TIME_SLOTS.length * MAX_BOOKINGS_PER_SLOT;
+                const remainingQuotas = Math.max(0, totalMaxQuotas - dayBookings.length);
+
+                availableCountBadge.textContent = `${remainingQuotas}/${totalMaxQuotas} Kuota Kosong`;
+                if (remainingQuotas === 0) {
+                    availableCountBadge.className = 'text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 shrink-0';
+                } else {
+                    availableCountBadge.className = 'text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
+                }
+
+                timeSlotsContainer.innerHTML = '';
+
+                TIME_SLOTS.forEach(slot => {
+                    const slotBookings = dayBookings.filter(b => b.slotId === slot.id);
+                    const bookedCount = slotBookings.length;
+                    const remainingSlotBookings = MAX_BOOKINGS_PER_SLOT - bookedCount;
+                    const isFull = remainingSlotBookings <= 0;
+                    const isSelected = selectedSlotId === slot.id;
+
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.disabled = isFull;
+
+                    if (isFull) {
+                        const matricList = slotBookings.map(b => `${b.matricNo} (${b.pax} org)`).join(', ');
+                        slotBtn.className = 'p-3 sm:p-3.5 rounded-2xl border border-rose-200 bg-rose-50/70 text-left flex items-center justify-between gap-2 opacity-85 cursor-not-allowed';
+                        slotBtn.innerHTML = `
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 block">${slot.session} • 2/2 Penuh</span>
+                                <span class="text-xs sm:text-sm font-bold text-coklat-900 line-through block truncate">${slot.label}</span>
+                                <span class="text-[11px] text-rose-700 mt-0.5 block truncate">${matricList}</span>
+                            </div>
+                            <span class="px-2 py-1 rounded-lg bg-rose-200/80 text-rose-800 text-[10px] sm:text-[11px] font-bold shrink-0">Penuh</span>
+                        `;
+                    } else if (isSelected) {
+                        slotBtn.className = 'p-3 sm:p-3.5 rounded-2xl border-2 border-coklat-800 bg-coklat-800 text-white text-left flex items-center justify-between gap-2 shadow-md transition-all touch-manipulation';
+                        slotBtn.innerHTML = `
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emas-400 block">${slot.session} • Baki ${remainingSlotBookings}/${MAX_BOOKINGS_PER_SLOT}</span>
+                                <span class="text-xs sm:text-sm font-bold text-white block truncate">${slot.label}</span>
+                                <span class="text-[11px] text-coklat-200 mt-0.5 block">Slot Dipilih (Maks 4 org)</span>
+                            </div>
+                            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emas-500 text-coklat-950 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                        `;
+                    } else if (bookedCount === 1) {
+                        const existingBooking = slotBookings[0];
+                        slotBtn.className = 'p-3 sm:p-3.5 rounded-2xl border border-amber-300 bg-amber-50/60 hover:bg-amber-100/70 hover:border-coklat-500 text-left flex items-center justify-between gap-2 transition-all cursor-pointer touch-manipulation';
+                        slotBtn.innerHTML = `
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">${slot.session} • Baki 1/2 Tempahan</span>
+                                <span class="text-xs sm:text-sm font-bold text-coklat-900 block truncate">${slot.label}</span>
+                                <span class="text-[11px] text-coklat-700 mt-0.5 block truncate">1 ditempah (${existingBooking.matricNo} • ${existingBooking.pax} org)</span>
+                            </div>
+                            <span class="px-2 py-1 rounded-lg bg-amber-200/80 text-amber-900 text-[10px] sm:text-[11px] font-bold shrink-0">1 Kosong</span>
+                        `;
+                    } else {
+                        slotBtn.className = 'p-3 sm:p-3.5 rounded-2xl border border-coklat-200 bg-coklat-50/50 hover:bg-coklat-100 hover:border-coklat-500 text-left flex items-center justify-between gap-2 transition-all cursor-pointer touch-manipulation';
+                        slotBtn.innerHTML = `
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-coklat-600 block">${slot.session} • Baki 2/2 Tempahan</span>
+                                <span class="text-xs sm:text-sm font-bold text-coklat-900 block truncate">${slot.label}</span>
+                                <span class="text-[11px] text-emerald-700 font-medium mt-0.5 block">2 kuota kosong (Maks 4 org)</span>
+                            </div>
+                            <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] sm:text-[11px] font-bold shrink-0">2 Kosong</span>
+                        `;
+                    }
+
+                    if (!isFull) {
+                        slotBtn.addEventListener('click', () => {
+                            selectedSlotId = slot.id;
+                            renderTimeSlots();
+                            updateFormSummary();
+                        });
+                    }
+
+                    timeSlotsContainer.appendChild(slotBtn);
+                });
+            }
+
+            function updateFormSummary() {
+                if (!selectedSlotId) {
+                    formSummarySlot.textContent = `${formatFriendlyDate(selectedDateStr)} (Pilih slot masa)`;
+                    formSummarySlot.className = 'text-xs sm:text-sm font-bold text-amber-700 mt-0.5 break-words';
+                } else {
+                    const slotObj = TIME_SLOTS.find(s => s.id === selectedSlotId);
+                    formSummarySlot.textContent = `${formatFriendlyDate(selectedDateStr)} • ${slotObj.label}`;
+                    formSummarySlot.className = 'text-xs sm:text-sm font-bold text-coklat-900 mt-0.5 break-words';
+                }
+            }
+
+            function renderBookingsTable() {
+                totalBookingsCount.textContent = `${bookings.length} Tempahan`;
+                bookingsTableBody.innerHTML = '';
+                bookingsMobileList.innerHTML = '';
+
+                const sortedBookings = [...bookings].reverse();
+
+                sortedBookings.forEach(item => {
+                    const slotObj = TIME_SLOTS.find(s => s.id === item.slotId);
+                    
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-coklat-50/80 transition';
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-6 whitespace-nowrap">
+                            <div class="font-bold text-coklat-900">${formatFriendlyDate(item.date)}</div>
+                            <div class="text-xs text-coklat-600">${slotObj ? slotObj.label : (item.slotLabel || '-')}</div>
+                        </td>
+                        <td class="py-3.5 px-6 font-medium text-coklat-900">${item.fullName}</td>
+                        <td class="py-3.5 px-6 font-mono text-xs font-bold text-coklat-700">${item.matricNo}</td>
+                        <td class="py-3.5 px-6 text-xs text-coklat-700">${item.faculty}</td>
+                        <td class="py-3.5 px-6 text-center whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-coklat-100 text-coklat-800">
+                                <i class="fa-solid fa-user-group text-[10px]"></i> ${item.pax || 1} Orang
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-6 text-right whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                <i class="fa-solid fa-check text-[10px]"></i> Disahkan
+                            </span>
+                        </td>
+                    `;
+                    bookingsTableBody.appendChild(tr);
+
+                    const card = document.createElement('div');
+                    card.className = 'p-4 space-y-2 hover:bg-coklat-50/60 transition';
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-sm text-coklat-900">${item.fullName}</div>
+                                <div class="font-mono text-xs font-semibold text-coklat-600">Matrik: ${item.matricNo} • <span class="text-coklat-800 font-sans font-bold">${item.pax || 1} Orang</span></div>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">
+                                <i class="fa-solid fa-check text-[9px]"></i> Disahkan
+                            </span>
+                        </div>
+                        <div class="text-xs text-coklat-700 bg-coklat-50 p-2.5 rounded-xl border border-coklat-100 space-y-1">
+                            <div class="flex items-center gap-1.5 font-semibold text-coklat-900">
+                                <i class="fa-regular fa-calendar text-coklat-600"></i>
+                                <span>${formatFriendlyDate(item.date)} • ${slotObj ? slotObj.label : (item.slotLabel || '-')}</span>
+                            </div>
+                            <div class="flex items-start gap-1.5 text-coklat-600">
+                                <i class="fa-solid fa-building-columns mt-0.5 shrink-0"></i>
+                                <span>${item.faculty}</span>
+                            </div>
+                        </div>
+                    `;
+                    bookingsMobileList.appendChild(card);
+                });
+            }
+
+            function showModal({ type, title, message, receipt = null }) {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+
+                if (type === 'error') {
+                    modalIconContainer.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-rose-100 text-rose-600';
+                    modalIcon.className = 'fa-solid fa-triangle-exclamation text-2xl sm:text-3xl';
+                } else {
+                    modalIconContainer.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-emerald-100 text-emerald-600';
+                    modalIcon.className = 'fa-solid fa-circle-check text-2xl sm:text-3xl';
+                }
+
+                if (receipt) {
+                    modalReceiptBox.classList.remove('hidden');
+                    modalReceiptBox.innerHTML = `
+                        <div class="flex justify-between gap-2"><span class="text-coklat-600 shrink-0">Nama:</span> <span class="font-bold text-coklat-900 text-right">${receipt.fullName}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-coklat-600 shrink-0">No. Matrik:</span> <span class="font-bold text-coklat-900">${receipt.matricNo}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-coklat-600 shrink-0">Fakulti:</span> <span class="font-bold text-coklat-900 text-right">${receipt.faculty}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-coklat-600 shrink-0">Bil. Pengguna:</span> <span class="font-bold text-coklat-900">${receipt.pax} Orang</span></div>
+                        <div class="border-t border-coklat-200 my-1.5 pt-1.5 flex justify-between gap-2"><span class="text-coklat-600 shrink-0">Tarikh:</span> <span class="font-bold text-coklat-900">${formatFriendlyDate(receipt.date)}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-coklat-600 shrink-0">Slot Masa:</span> <span class="font-bold text-emas-600">${receipt.slotLabel}</span></div>
+                    `;
+                } else {
+                    modalReceiptBox.classList.add('hidden');
+                }
+
+                customModal.classList.remove('hidden');
+                customModal.classList.add('flex');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+
+            function hideModal() {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    customModal.classList.add('hidden');
+                    customModal.classList.remove('flex');
+                }, 150);
+            }
+
+            function updateSheetConnectionUI(statusOverride = '') {
+                if (statusOverride) {
+                    sheetStatusText.textContent = statusOverride;
+                } else if (googleScriptUrl) {
+                    sheetStatusText.textContent = 'Google Sheets Aktif';
+                } else {
+                    sheetStatusText.textContent = 'Pautan Google Sheets';
+                }
+            }
+
+            // Kaedah JSONP sebagai sandaran jika fetch standard disekat oleh polisi CORS/iframe
+            function fetchJsonpFromSheet(url) {
+                return new Promise((resolve, reject) => {
+                    const callbackName = 'dapurSheetCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                    const script = document.createElement('script');
+                    const timer = setTimeout(() => {
+                        cleanup();
+                        reject(new Error('Tamat masa sambungan JSONP ke Google Sheets.'));
+                    }, 12000);
+
+                    function cleanup() {
+                        clearTimeout(timer);
+                        delete window[callbackName];
+                        if (script.parentNode) script.parentNode.removeChild(script);
+                    }
+
+                    window[callbackName] = (data) => {
+                        cleanup();
+                        resolve(data);
+                    };
+
+                    script.onerror = () => {
+                        cleanup();
+                        reject(new Error('Gagal memuatkan skrip dari Google Sheets.'));
+                    };
+
+                    const sep = url.includes('?') ? '&' : '?';
+                    script.src = `${url}${sep}callback=${callbackName}&_t=${Date.now()}`;
+                    document.body.appendChild(script);
+                });
+            }
+
+            async function fetchBookingsFromGoogleSheet({ preserveSelectedSlot = true } = {}) {
+                if (!googleScriptUrl || isFetchingFromSheet) return;
+                isFetchingFromSheet = true;
+                updateSheetConnectionUI('Menyegerak Data...');
+                try {
+                    let result = null;
+                    const separator = googleScriptUrl.includes('?') ? '&' : '?';
+                    const cacheBustUrl = `${googleScriptUrl}${separator}_t=${Date.now()}`;
+
+                    try {
+                        const response = await fetch(cacheBustUrl, {
+                            method: 'GET',
+                            redirect: 'follow',
+                            cache: 'no-store'
+                        });
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        result = await response.json();
+                    } catch (fetchErr) {
+                        result = await fetchJsonpFromSheet(googleScriptUrl);
+                    }
+
+                    if (result && result.status === 'success' && Array.isArray(result.bookings)) {
+                        bookings = result.bookings;
+                        saveCachedBookings(bookings);
+
+                        if (!preserveSelectedSlot || !selectedSlotId) {
+                            selectedSlotId = null;
+                        } else {
+                            const stillAvailableCount = bookings.filter(
+                                b => b.date === selectedDateStr && b.slotId === selectedSlotId
+                            ).length;
+                            if (stillAvailableCount >= MAX_BOOKINGS_PER_SLOT) {
+                                selectedSlotId = null;
+                            }
+                        }
+
+                        renderCalendar();
+                        renderTimeSlots();
+                        updateFormSummary();
+                        renderBookingsTable();
+                        updateSheetConnectionUI('Google Sheets Aktif');
+                    } else {
+                        updateSheetConnectionUI('Google Sheets Aktif');
+                    }
+                } catch (error) {
+                    console.error('Ralat Google Sheets:', error);
+                    updateSheetConnectionUI('Ralat Segerak (Semak Akses)');
+                } finally {
+                    isFetchingFromSheet = false;
+                }
+            }
+
+            function startAutoRefreshGoogleSheet() {
+                if (autoRefreshTimer) {
+                    clearInterval(autoRefreshTimer);
+                }
+                if (!googleScriptUrl) return;
+
+                autoRefreshTimer = setInterval(() => {
+                    if (document.visibilityState === 'visible') {
+                        fetchBookingsFromGoogleSheet({ preserveSelectedSlot: true });
+                    }
+                }, AUTO_REFRESH_INTERVAL_MS);
+            }
+
+            window.addEventListener('pageshow', () => {
+                if (googleScriptUrl) {
+                    fetchBookingsFromGoogleSheet({ preserveSelectedSlot: false });
+                    startAutoRefreshGoogleSheet();
+                }
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && googleScriptUrl) {
+                    fetchBookingsFromGoogleSheet({ preserveSelectedSlot: true });
+                }
+            });
+
+            function openSheetModal() {
+                appsScriptUrlInput.value = googleScriptUrl;
+                sheetConfigModal.classList.remove('hidden');
+                sheetConfigModal.classList.add('flex');
+            }
+
+            function closeSheetModal() {
+                sheetConfigModal.classList.add('hidden');
+                sheetConfigModal.classList.remove('flex');
+            }
+
+            openSheetConfigBtn.addEventListener('click', openSheetModal);
+            closeSheetConfigBtn.addEventListener('click', closeSheetModal);
+            sheetConfigModal.addEventListener('click', (e) => {
+                if (e.target === sheetConfigModal) closeSheetModal();
+            });
+
+            saveSheetUrlBtn.addEventListener('click', async () => {
+                const urlVal = appsScriptUrlInput.value.trim();
+                if (!urlVal || !urlVal.startsWith('https://script.google.com/')) {
+                    showModal({
+                        type: 'error',
+                        title: 'URL Tidak Sah',
+                        message: 'Sila masukkan URL Web App Google Apps Script yang sah (bermula dengan https://script.google.com/...).'
+                    });
+                    return;
+                }
+                googleScriptUrl = urlVal;
+                writePersistentValue(STORAGE_URL_KEY, googleScriptUrl);
+                updateSheetConnectionUI();
+                closeSheetModal();
+                await fetchBookingsFromGoogleSheet({ preserveSelectedSlot: false });
+                startAutoRefreshGoogleSheet();
+            });
+
+            copyFullBoundHtmlBtn.addEventListener('click', () => {
+                const urlVal = (appsScriptUrlInput.value.trim() || googleScriptUrl || '').trim();
+                if (!urlVal || !urlVal.startsWith('https://script.google.com/')) {
+                    showModal({
+                        type: 'error',
+                        title: 'Masukkan URL Dahulu',
+                        message: 'Sila tampal URL Web App Google Apps Script anda di kotak di atas sebelum menyalin kod lengkap.'
+                    });
+                    return;
+                }
+                googleScriptUrl = urlVal;
+                writePersistentValue(STORAGE_URL_KEY, googleScriptUrl);
+                updateSheetConnectionUI();
+
+                let fullDocHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                fullDocHtml = fullDocHtml.replace(
+                    /const DEFAULT_GOOGLE_SCRIPT_URL = '[^']*';/,
+                    `const DEFAULT_GOOGLE_SCRIPT_URL = '${urlVal.replace(/'/g, "\\'")}';`
+                );
+
+                const textArea = document.createElement('textarea');
+                textArea.value = fullDocHtml;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                copyFullHtmlText.textContent = 'Kod Lengkap Disalin!';
+                setTimeout(() => {
+                    copyFullHtmlText.textContent = 'Salin Kod Lengkap (Siap Pautan)';
+                }, 2500);
+            });
+
+            disconnectSheetBtn.addEventListener('click', () => {
+                googleScriptUrl = '';
+                writePersistentValue(STORAGE_URL_KEY, '');
+                writePersistentValue(STORAGE_BOOKINGS_KEY, '');
+                if (autoRefreshTimer) {
+                    clearInterval(autoRefreshTimer);
+                    autoRefreshTimer = null;
+                }
+                bookings = [];
+                updateSheetConnectionUI();
+                renderCalendar();
+                renderTimeSlots();
+                renderBookingsTable();
+                closeSheetModal();
+            });
+
+            copyScriptBtn.addEventListener('click', () => {
+                const textArea = document.createElement('textarea');
+                textArea.value = appsScriptCodeBlock.textContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                copyBtnText.textContent = 'Disalin!';
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Salin Kod';
+                }, 2000);
+            });
+
+            closeModalBtn.addEventListener('click', hideModal);
+            customModal.addEventListener('click', (e) => {
+                if (e.target === customModal) hideModal();
+            });
+
+            prevMonthBtn.addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar();
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar();
+            });
+
+            bookingForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const fullName = document.getElementById('fullName').value.trim();
+                const matricNo = document.getElementById('matricNo').value.trim().toUpperCase();
+                const faculty = document.getElementById('faculty').value;
+                const pax = parseInt(document.getElementById('paxCount').value, 10);
+
+                if (!selectedSlotId) {
+                    showModal({
+                        type: 'error',
+                        title: 'Slot Masa Belum Dipilih',
+                        message: 'Sila pilih tarikh dan salah satu slot masa yang masih mempunyai kuota kosong pada kalendar.'
+                    });
+                    return;
+                }
+
+                if (!fullName || !matricNo || !faculty || !pax || pax < 1 || pax > MAX_PAX_PER_BOOKING) {
+                    showModal({
+                        type: 'error',
+                        title: 'Maklumat Tidak Lengkap / Sah',
+                        message: 'Sila lengkapkan Nama Penuh, Nombor Matrik, Fakulti, dan pastikan bilangan pengguna adalah antara 1 hingga 4 orang.'
+                    });
+                    return;
+                }
+
+                const existingSlotBookings = bookings.filter(b => b.date === selectedDateStr && b.slotId === selectedSlotId);
+                if (existingSlotBookings.length >= MAX_BOOKINGS_PER_SLOT) {
+                    showModal({
+                        type: 'error',
+                        title: 'Kuota Slot Telah Penuh',
+                        message: 'Maaf, slot ini telah mencapai had maksimum 2 tempahan. Sila pilih slot masa yang lain.'
+                    });
+                    renderTimeSlots();
+                    return;
+                }
+
+                const slotObj = TIME_SLOTS.find(s => s.id === selectedSlotId);
+
+                const newBooking = {
+                    date: selectedDateStr,
+                    slotId: selectedSlotId,
+                    slotLabel: slotObj.label,
+                    fullName,
+                    matricNo,
+                    faculty,
+                    pax
+                };
+
+                if (googleScriptUrl) {
+                    submitBookingBtn.disabled = true;
+                    submitBtnLabel.textContent = 'Menyimpan ke Google Sheets...';
+                    try {
+                        const response = await fetch(googleScriptUrl, {
+                            method: 'POST',
+                            redirect: 'follow',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(newBooking)
+                        });
+                        const resText = await response.text();
+                        let resData = {};
+                        try { resData = JSON.parse(resText); } catch (parseErr) {}
+
+                        if (resData.status === 'full') {
+                            showModal({
+                                type: 'error',
+                                title: 'Kuota Slot Telah Penuh',
+                                message: 'Slot ini baru sahaja ditempah oleh pelajar lain di Google Sheets. Sila pilih slot lain.'
+                            });
+                            await fetchBookingsFromGoogleSheet({ preserveSelectedSlot: false });
+                            return;
+                        }
+                        if (resData.status && resData.status !== 'success') {
+                            throw new Error(resData.message || 'Gagal merekodkan tempahan');
+                        }
+
+                        bookings.push(newBooking);
+                        saveCachedBookings(bookings);
+                        await fetchBookingsFromGoogleSheet({ preserveSelectedSlot: false });
+                    } catch (err) {
+                        showModal({
+                            type: 'error',
+                            title: 'Ralat Sambungan Google Sheets',
+                            message: 'Tempahan tidak dapat dihantar ke Google Sheets. Sila semak sambungan internet atau URL Web App anda.'
+                        });
+                        return;
+                    } finally {
+                        submitBookingBtn.disabled = false;
+                        submitBtnLabel.textContent = 'Sahkan Tempahan Dapur';
+                    }
+                } else {
+                    bookings.push(newBooking);
+                    saveCachedBookings(bookings);
+                }
+
+                showModal({
+                    type: 'success',
+                    title: 'Tempahan Berjaya Disahkan!',
+                    message: googleScriptUrl
+                        ? 'Terima kasih. Tempahan anda telah berjaya disimpan ke dalam Google Sheets.'
+                        : 'Terima kasih. Tempahan penggunaan Dapur Siswa Madani anda telah direkodkan.',
+                    receipt: newBooking
+                });
+
+                bookingForm.reset();
+                selectedSlotId = null;
+                renderCalendar();
+                renderTimeSlots();
+                updateFormSummary();
+                renderBookingsTable();
+            });
+
+            // Inisialisasi Paparan Awal
+            updateSheetConnectionUI();
+            renderCalendar();
+            renderTimeSlots();
+            updateFormSummary();
+            renderBookingsTable();
+            if (googleScriptUrl) {
+                fetchBookingsFromGoogleSheet({ preserveSelectedSlot: false });
+                startAutoRefreshGoogleSheet();
+            }
+        });
+    </script>
+</body>
+</html>
